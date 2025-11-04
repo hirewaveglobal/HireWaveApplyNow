@@ -1,156 +1,283 @@
+<!-- Save as: HireWaveApplicants.html -->
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>HireWave — Applicants (Apply Now)</title>
-  <meta name="description" content="Apply to remote roles at HireWave — Virtual Assistant, Graphic Artist, Social Media Manager and more." />
+  <title>Join HireWave — Work with Global Teams</title>
+  <meta name="description" content="Apply to remote roles at HireWave — Virtual Assistant, Graphic Designer, Social Media Manager and more." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <style>
     :root{
       --green-main:#1e994f;
       --green-dark:#166c38;
-      --bg:#f9f9f9;
+      --bg:#f6f8f6;
       --card:#ffffff;
-      --text:#222;
-      --shadow: 0 6px 20px rgba(0,0,0,0.08);
+      --muted:#6b6b6b;
+      --shadow: 0 10px 30px rgba(14,20,15,0.06);
+      --radius:14px;
     }
     *{box-sizing:border-box}
-    body{margin:0;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-    header{background:linear-gradient(135deg,var(--green-main),var(--green-dark));color:#fff;text-align:center;padding:3rem 1rem 2rem;box-shadow:var(--shadow)}
-    header img{max-width:110px;margin-bottom:.5rem;display:block;margin-left:auto;margin-right:auto}
-    header h1{font-family:'Playfair Display',serif;font-size:2.1rem;margin:.2rem 0}
-    header p{opacity:.95;letter-spacing:.5px;margin:0}
-    main{max-width:1100px;margin:auto;padding:1rem}
-    .hero{margin:-2rem auto 1rem;padding:2.2rem;background:var(--card);border-radius:14px;box-shadow:var(--shadow);text-align:center}
-    .hero h2{color:var(--green-main);margin:0 0 .5rem;font-size:1.8rem}
-    .hero p{margin:0 0 .8rem}
-    .hero img{width:100%;max-width:760px;border-radius:12px;margin-top:1rem;box-shadow:var(--shadow)}
-    .container{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:1.6rem;padding:0 1rem}
-    @media(max-width:980px){.container{grid-template-columns:1fr}}
-    .section-card{background:var(--card);padding:1.4rem;border-radius:12px;box-shadow:var(--shadow)}
-    h3{margin:0 0 .6rem;color:var(--green-dark);font-family:'Playfair Display',serif}
-    .benefits{display:flex;gap:12px;margin-top:10px}
-    .benefit{flex:1;background:#fff;padding:12px;border-radius:10px;box-shadow:var(--shadow);text-align:center}
-    .jobs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
-    @media(max-width:700px){.jobs-grid{grid-template-columns:1fr}}
-    .job{background:linear-gradient(180deg,#fff,#fbfffb);padding:12px;border-radius:10px;box-shadow:var(--shadow)}
-    .muted{color:#666;font-size:.95rem}
-    footer{background:var(--green-dark);color:#fff;text-align:center;padding:1rem;margin-top:20px;}
-
-    /* Floating Apply Now button */
-    .floating-btn{
-      position:fixed;right:18px;bottom:18px;background:linear-gradient(135deg,var(--green-main),var(--green-dark));
-      color:#fff;border:0;border-radius:50px;padding:12px 16px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,0.16);z-index:1400
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Inter',sans-serif;
+      background:linear-gradient(180deg,#f9fbfa 0%, var(--bg) 100%);
+      color:#16221d;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.55;
     }
-    .floating-btn:active{transform:translateY(1px)}
+
+    /* Header */
+    header{
+      background:linear-gradient(135deg,var(--green-main),var(--green-dark));
+      color:white;
+      text-align:center;
+      padding:34px 18px;
+      box-shadow:var(--shadow);
+    }
+    header img{width:84px;height:auto;display:block;margin:0 auto 8px;border-radius:8px}
+    header h1{font-family:'Playfair Display',serif;margin:4px 0 6px;font-size:22px}
+    header p{opacity:.95;margin:0;font-weight:600;letter-spacing:.3px}
+
+    main{max-width:1100px;margin: -28px auto 40px;padding:0 18px}
+
+    /* Hero card */
+    .hero{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      display:flex;
+      gap:18px;
+      align-items:center;
+      overflow:hidden;
+      transform:translateY(12px);
+    }
+    .hero .content{flex:1}
+    .hero h2{margin:0 0 6px;color:var(--green-dark);font-size:22px;font-family:'Playfair Display',serif}
+    .hero p{margin:0 0 10px;color:var(--muted)}
+    .hero img{width:310px;max-width:40%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.06);object-fit:cover}
+
+    /* Layout */
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+    }
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} .hero img{display:none} }
+
+    /* Sections */
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .card h3{margin:0 0 8px;color:var(--green-dark);font-family:'Playfair Display',serif}
+    .muted{color:var(--muted);font-size:0.96rem}
+
+    /* Benefits */
+    .benefits{display:flex;gap:10px;margin-top:10px}
+    .benefit{flex:1;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfff9);text-align:center;box-shadow:0 6px 18px rgba(14,20,15,0.04)}
+    .benefit h4{margin:0 0 6px;color:var(--green-main);font-size:15px}
+
+    /* Jobs */
+    .jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .job{
+      background:linear-gradient(180deg,#ffffff,#fbfffb);
+      padding:12px;border-radius:10px;box-shadow:0 8px 22px rgba(14,20,15,0.04);
+      transition:transform .22s ease,box-shadow .22s ease;
+      display:flex;gap:12px;align-items:center;
+    }
+    .job:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,20,15,0.06)}
+    .job img{width:64px;height:64px;border-radius:8px;object-fit:cover;flex-shrink:0}
+    .job .info{flex:1}
+    .job h4{margin:0 0 6px;color:var(--green-main);font-size:15px}
+    .job p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    @media (max-width:700px){ .jobs{grid-template-columns:1fr} }
+
+    /* Right column / CTA card */
+    .sidebar .apply-card{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+    .apply-card .lead{font-size:14px;color:#254d35;font-weight:700}
+    .apply-card .muted{font-size:13px}
+    .apply-card .btn{display:inline-block;padding:12px 14px;background:linear-gradient(135deg,var(--green-main),var(--green-dark));color:white;border-radius:12px;border:0;cursor:pointer;font-weight:700;box-shadow:0 10px 30px rgba(30,153,79,0.18)}
+    .apply-card .small{font-size:13px;color:var(--muted)}
+
+    /* Floating apply button (always visible) */
+    .floating-apply{
+      position:fixed;right:18px;bottom:18px;background:linear-gradient(135deg,var(--green-main),var(--green-dark));
+      color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,0.18);z-index:1400;
+    }
 
     /* Modal */
-    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:2000}
+    .modal{position:fixed;inset:0;background:rgba(3,8,7,0.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:2000}
     .modal.open{display:flex}
     .modal-card{width:100%;max-width:760px;background:var(--card);border-radius:14px;padding:18px;box-shadow:var(--shadow);max-height:92vh;overflow:auto;position:relative}
-    .close{position:absolute;right:14px;top:10px;font-size:22px;color:#666;border:none;background:none;cursor:pointer}
-    form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    @media(max-width:680px){form .row{grid-template-columns:1fr}}
-    label{display:block;font-weight:600;margin-top:10px}
-    input[type="text"], input[type="email"], input[type="tel"], select, textarea, input[type="url"], input[type="file"]{
-      width:100%;padding:10px;border-radius:8px;border:1px solid #d6d6d6;font-size:1rem;margin-top:6px;background:#fff
-    }
-    textarea{min-height:100px;resize:vertical}
-    .file-meta{font-size:.95rem;color:#444;margin-top:6px}
-    .btn-submit{margin-top:12px;background:linear-gradient(135deg,var(--green-main),var(--green-dark));color:#fff;padding:12px;border-radius:10px;border:0;font-weight:800;cursor:pointer;width:100%}
-    .note{font-size:.92rem;color:#666;margin-top:8px}
-    .thanks{padding:18px;text-align:center}
-    .status-error{color:#b00020}
+    .modal-card h2{margin:0 0 6px;color:var(--green-dark);font-family:'Playfair Display',serif}
+    .close{position:absolute;right:14px;top:12px;border:0;background:none;font-size:20px;color:#666;cursor:pointer}
 
-    /* small helpers */
-    .muted-small{font-size:.9rem;color:#666}
+    form{margin-top:8px}
+    label{display:block;font-size:13px;margin-top:10px;color:#2a3b34;font-weight:600}
+    input[type="text"],input[type="email"],input[type="tel"],select,textarea,input[type="url"],input[type="file"]{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #e1e6e3;background:#fff;margin-top:6px;font-size:15px;
+    }
+    textarea{min-height:96px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:680px){ .row{grid-template-columns:1fr} }
+
+    .submit-btn{margin-top:14px;padding:12px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--green-main),var(--green-dark));color:#fff;font-weight:800;cursor:pointer;width:100%}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+
+    .thanks{padding:22px;text-align:center}
+    .file-meta{font-size:13px;color:var(--muted);margin-top:6px}
+
+    @media (max-width:520px){
+      header h1{font-size:18px}
+      .hero{padding:16px}
+    }
   </style>
 </head>
 <body>
 
   <header>
     <img src="https://i.imgur.com/o7HSFFr.png" alt="HireWave logo">
-    <h1>HireWave — Applicants</h1>
-    <p>Join the Wave of Global Opportunities</p>
+    <h1>Join HireWave — Work with Global Teams</h1>
+    <p>Empowering Filipino Talent. Connecting you to international clients.</p>
   </header>
 
   <main>
-    <section class="hero">
-      <h2>Work remotely with international clients</h2>
-      <p>Grow your skills, earn competitive pay, and build a long-term career working remotely with HireWave.</p>
-      <img src="https://i.imgur.com/XmYQFh9.png" alt="remote work">
+    <section class="hero" aria-label="Hero">
+      <div class="content">
+        <h2>Work remotely with global teams</h2>
+        <p class="muted">Join talented Filipino professionals working with U.S. and international clients. Grow your career, earn reliably, and work from anywhere.</p>
+        <div style="margin-top:10px">
+          <p class="muted">Click the <strong>Apply Now</strong> button at the bottom-right to start your application.</p>
+        </div>
+      </div>
+      <!-- Photo (hidden on small screens) -->
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=91d1efc1f3b5b6ef0e7f2b55b8f8ec92" alt="Global remote team">
     </section>
 
-    <div class="container">
-      <!-- left column: main content -->
+    <div class="grid" role="main">
+      <!-- left column -->
       <div>
-        <section class="section-card">
-          <h3>Why Work With HireWave</h3>
+        <section class="card" aria-labelledby="whyTitle">
+          <h3 id="whyTitle">Why work with HireWave</h3>
+          <div class="muted">We focus on long-term matches, fair pay, and supporting your growth while you work remotely for global clients.</div>
           <div class="benefits" role="list">
-            <div class="benefit" role="listitem"><strong>Competitive Pay</strong><div class="muted-small">Reliable monthly payments and clear packages.</div></div>
-            <div class="benefit" role="listitem"><strong>Work-from-home</strong><div class="muted-small">Flexible schedules, remote setup support.</div></div>
-            <div class="benefit" role="listitem"><strong>Global Clients</strong><div class="muted-small">International exposure and growth opportunities.</div></div>
+            <div class="benefit" role="listitem">
+              <h4>Competitive Pay</h4>
+              <div class="muted">Clear monthly rates and reliable payments.</div>
+            </div>
+            <div class="benefit" role="listitem">
+              <h4>Flexible Remote</h4>
+              <div class="muted">Work from home with flexible scheduling options.</div>
+            </div>
+            <div class="benefit" role="listitem">
+              <h4>Global Clients</h4>
+              <div class="muted">Gain international experience and exposure.</div>
+            </div>
           </div>
         </section>
 
-        <section class="section-card" style="margin-top:16px">
-          <h3>Open Positions</h3>
-          <div class="jobs-grid" aria-live="polite">
-            <article class="job"><strong>Virtual Assistant</strong><div class="muted">Admin, calendar, email management, client comms.</div></article>
-            <article class="job"><strong>Social Media Manager</strong><div class="muted">Content planning, community management, insights.</div></article>
-            <article class="job"><strong>Graphic Artist</strong><div class="muted">Social assets, simple branding, marketing designs.</div></article>
-            <article class="job"><strong>Customer Support</strong><div class="muted">Tickets, chat support, high CSAT focus.</div></article>
-            <article class="job"><strong>Bookkeeper / Jr Accountant</strong><div class="muted">Daily bookkeeping, invoicing, reconciliation.</div></article>
-            <article class="job"><strong>Content Writer</strong><div class="muted">Blog posts, product copy, content drafts.</div></article>
+        <section class="card" style="margin-top:16px" aria-labelledby="jobsTitle">
+          <h3 id="jobsTitle">Open Positions</h3>
+          <div class="jobs" role="list">
+            <div class="job" role="listitem">
+              <img src="https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b0f24f7a2a0a6b4f5d8f3b8cc6a9b8b" alt="">
+              <div class="info">
+                <h4>Virtual Assistant</h4>
+                <p class="muted">Admin tasks, calendar, email triage, and client communications.</p>
+              </div>
+            </div>
+
+            <div class="job" role="listitem">
+              <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4f3f7e4f3c2a8b123e7a8d4c6a7c9b54" alt="">
+              <div class="info">
+                <h4>Social Media Manager</h4>
+                <p class="muted">Content planning, scheduling, engagement, and basic analytics.</p>
+              </div>
+            </div>
+
+            <div class="job" role="listitem">
+              <img src="https://images.unsplash.com/photo-1524499982521-1ffd58dd89ea?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3456e2af2d9d4e7f8a0b0d1c4a9a6f7a" alt="">
+              <div class="info">
+                <h4>Graphic Designer</h4>
+                <p class="muted">Design social assets, marketing banners, and branding materials.</p>
+              </div>
+            </div>
+
+            <div class="job" role="listitem">
+              <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=c3b9a2a84b1d3b7d0e2d3e5a6f8b2c4d" alt="">
+              <div class="info">
+                <h4>Customer Support</h4>
+                <p class="muted">Handle tickets & chats, maintain high customer satisfaction.</p>
+              </div>
+            </div>
+
+            <div class="job" role="listitem">
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=0f6a3f9a2e0f3b7c1a2d4f5e6f7b8c9a" alt="">
+              <div class="info">
+                <h4>Executive Assistant</h4>
+                <p class="muted">High-touch calendar, executive support, and project coordination.</p>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section class="section-card" style="margin-top:16px">
-          <h3>How the Application Works</h3>
-          <ol>
-            <li>Click the <strong>Apply Now</strong> button (bottom-right).</li>
-            <li>Fill the short form and attach a resume (optional).</li>
-            <li>We screen and match your profile to open roles. If matched, we invite you for an interview.</li>
+        <section class="card" style="margin-top:16px" aria-labelledby="howTitle">
+          <h3 id="howTitle">How the application works</h3>
+          <ol class="muted">
+            <li>Click the floating <strong>Apply Now</strong> button (bottom-right).</li>
+            <li>Complete the short form and attach a resume or paste a link.</li>
+            <li>We review and contact you if there's a match — quick interviews follow.</li>
           </ol>
         </section>
       </div>
 
-      <!-- right column: small summary + CTA (optional) -->
-      <aside>
-        <div class="section-card">
-          <h3>Ready to apply?</h3>
-          <p class="muted">Click the blue <strong>Apply Now</strong> button anytime. The form works on phone & desktop.</p>
-          <p style="margin-top:14px"><button class="floating-btn" id="openApplyInline" aria-controls="applyModal">Apply Now</button></p>
-          <p class="note">Tip: Attach a resume file or paste a Drive/Dropbox link in the form.</p>
+      <!-- right column -->
+      <aside class="sidebar">
+        <div class="card apply-card" aria-labelledby="applyCardTitle">
+          <h3 id="applyCardTitle">Ready to apply?</h3>
+          <div class="lead">Start your application</div>
+          <div class="muted">Click the floating button at the bottom-right. Works on phone & desktop.</div>
+          <div style="margin-top:12px" aria-hidden="true">
+            <!-- kept as informational only; single Apply button at bottom-right for actual action -->
+            <button class="btn" style="display:inline-block;padding:10px 12px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--green-main),var(--green-dark));color:#fff;font-weight:700;cursor:default">Apply</button>
+          </div>
+          <div class="muted note" style="margin-top:12px">Tip: uploading your resume is optional — you can paste a Drive/Dropbox link in the form.</div>
         </div>
       </aside>
     </div>
   </main>
 
-  <footer>
-    <div style="max-width:1100px;margin:auto;padding:8px 1rem">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <footer style="margin-top:30px;padding-bottom:28px">
+    <div style="max-width:1100px;margin:0 auto;padding:0 18px">
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px">
         <div>&copy; 2025 HireWave Global</div>
         <div class="muted">Empowering People. Building Borderless Teams.</div>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Apply Now Button (always visible) -->
-  <button class="floating-btn" id="openApply">Apply Now</button>
+  <!-- Single Floating Apply Now Button -->
+  <button class="floating-apply" id="openApply" aria-label="Apply Now">Apply Now</button>
 
-  <!-- Modal: Applicant Form -->
+  <!-- Modal: Application Form -->
   <div id="applyModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
     <div class="modal-card" role="document">
-      <button class="close" id="closeApply" aria-label="Close">&times;</button>
-      <h2 id="applyTitle">Applicant Form — Join HireWave</h2>
+      <button class="close" id="closeApply" aria-label="Close form">&times;</button>
+      <h2 id="applyTitle">Apply to HireWave</h2>
+      <p class="muted">Short form — we'll review and contact you if there's a match.</p>
 
-      <!-- FORM: posts to your Formspree endpoint via AJAX -->
+      <!-- Form posts to provided Formspree endpoint via AJAX -->
       <form id="appForm" action="https://formspree.io/f/xqagvjjw" method="POST" enctype="multipart/form-data" novalidate>
         <div class="row">
           <div>
-            <label for="name">Full Name *</label>
+            <label for="name">Full name *</label>
             <input id="name" name="name" type="text" required placeholder="Juan Dela Cruz">
           </div>
           <div>
@@ -165,21 +292,20 @@
             <input id="phone" name="phone" type="tel" required placeholder="+63 9XX XXX XXXX">
           </div>
           <div>
-            <label for="position">Desired Position *</label>
+            <label for="position">Desired position *</label>
             <select id="position" name="position" required>
-              <option value="">Select a position...</option>
+              <option value="">Select...</option>
               <option>Virtual Assistant</option>
               <option>Social Media Manager</option>
-              <option>Graphic Artist</option>
+              <option>Graphic Designer</option>
               <option>Customer Support Representative</option>
-              <option>Bookkeeper / Jr Accountant</option>
-              <option>Content Writer</option>
+              <option>Executive Assistant</option>
               <option>Other</option>
             </select>
           </div>
         </div>
 
-        <label for="experience">Years of Experience</label>
+        <label for="experience">Years of experience</label>
         <select id="experience" name="experience">
           <option value="">Select...</option>
           <option>Less than 1 year</option>
@@ -188,58 +314,56 @@
           <option>6+ years</option>
         </select>
 
-        <label for="resume">Resume (file) — optional</label>
+        <label for="resume">Upload resume (optional)</label>
         <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx,.txt">
-        <div id="fileName" class="file-meta"></div>
+        <div id="fileMeta" class="file-meta" aria-live="polite"></div>
 
         <label for="resume_link">Resume link (Drive/Dropbox) — optional</label>
         <input id="resume_link" name="resume_link" type="url" placeholder="https://drive.google.com/your-resume-link">
 
         <label for="about">Tell us about yourself</label>
-        <textarea id="about" name="about" placeholder="Briefly describe strengths, availability, and equipment/setup..."></textarea>
+        <textarea id="about" name="about" placeholder="Briefly describe your strengths, availability and equipment/setup..."></textarea>
 
-        <div id="formStatus" class="muted-small" style="margin-top:10px"></div>
+        <div id="formStatus" class="note" role="status" aria-live="polite"></div>
 
-        <button class="btn-submit" id="submitBtn" type="submit">Submit Application</button>
+        <button class="submit-btn" id="submitBtn" type="submit">Submit Application</button>
       </form>
 
-      <!-- Thank you / Confirmation UI (hidden until submit success) -->
-      <div id="thankYou" class="thanks" style="display:none">
-        <h3>Thanks — application received!</h3>
-        <p>We've got your application. We'll review it and contact you if there's a match.</p>
-        <p class="muted-small">If you'd like to apply for another role, reopen the form or email us at <strong>info@hirewaveglobal.com</strong>.</p>
-        <p style="margin-top:10px"><button id="closeThanks" class="btn-submit" style="width:auto;padding:10px 16px">Close</button></p>
+      <!-- Thank you UI -->
+      <div id="thankyou" class="thanks" style="display:none">
+        <h3>Thank you — Application received!</h3>
+        <p class="muted">We’ll review your submission and contact you if there's a match.</p>
+        <p style="margin-top:12px"><button class="submit-btn" id="closeThanks" style="width:auto;padding:10px 14px">Close</button></p>
       </div>
-
     </div>
   </div>
 
   <script>
     // Elements
     const openApply = document.getElementById('openApply');
-    const openApplyInline = document.getElementById('openApplyInline');
     const applyModal = document.getElementById('applyModal');
     const closeApply = document.getElementById('closeApply');
     const appForm = document.getElementById('appForm');
     const submitBtn = document.getElementById('submitBtn');
     const formStatus = document.getElementById('formStatus');
     const resumeInput = document.getElementById('resume');
-    const fileName = document.getElementById('fileName');
-    const thankYou = document.getElementById('thankYou');
+    const fileMeta = document.getElementById('fileMeta');
+    const thankyou = document.getElementById('thankyou');
     const closeThanks = document.getElementById('closeThanks');
 
-    // Open modal
+    // Helper to open/close modal
     function showModal(){
       applyModal.classList.add('open');
       applyModal.setAttribute('aria-hidden','false');
       document.body.style.overflow = 'hidden';
-      // ensure form shown and reset states
+      // reset
       appForm.style.display = '';
-      thankYou.style.display = 'none';
+      thankyou.style.display = 'none';
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit Application';
       formStatus.textContent = '';
-      setTimeout(()=>document.getElementById('name').focus(),100);
+      fileMeta.textContent = '';
+      setTimeout(()=>document.getElementById('name').focus(),80);
     }
     function hideModal(){
       applyModal.classList.remove('open');
@@ -247,27 +371,25 @@
       document.body.style.overflow = '';
     }
 
-    openApply.addEventListener('click', (e)=>{ e.preventDefault(); showModal(); });
-    openApplyInline.addEventListener('click', (e)=>{ e.preventDefault(); showModal(); });
+    // Open modal
+    openApply.addEventListener('click', (e) => { e.preventDefault(); showModal(); });
 
+    // Close modal
     closeApply.addEventListener('click', hideModal);
-    closeThanks.addEventListener('click', hideModal);
+    closeThanks.addEventListener && closeThanks.addEventListener('click', hideModal);
 
-    // close when clicking outside modal card
+    // Close by clicking outside or pressing Esc
     applyModal.addEventListener('click', (e) => { if (e.target === applyModal) hideModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideModal(); });
 
-    // show resume filename
+    // Show selected file name
     resumeInput.addEventListener('change', (e) => {
       const f = e.target.files[0];
-      if(f){
-        fileName.textContent = 'Selected file: ' + f.name;
-      } else {
-        fileName.textContent = '';
-      }
+      if (f) fileMeta.textContent = 'Selected file: ' + f.name;
+      else fileMeta.textContent = '';
     });
 
-    // AJAX submit to Formspree endpoint
+    // AJAX submit to Formspree
     appForm.addEventListener('submit', async function(evt){
       evt.preventDefault();
       formStatus.textContent = '';
@@ -277,7 +399,6 @@
       // Build FormData
       const fd = new FormData(appForm);
 
-      // Note: Some Formspree plans limit file uploads. If file upload fails, user can paste a link instead.
       try {
         const resp = await fetch(appForm.action, {
           method: 'POST',
@@ -288,26 +409,25 @@
         if (resp.ok) {
           // success
           appForm.style.display = 'none';
-          thankYou.style.display = '';
-          // optionally auto-close after 4s
-          setTimeout(()=>{ hideModal(); }, 4000);
+          thankyou.style.display = '';
+          // auto close after a short delay
+          setTimeout(() => { hideModal(); }, 3000);
         } else {
           const data = await resp.json().catch(()=>null);
-          let msg = 'Submission failed. Please try again.';
-          if (data && data.error) msg = data.error;
-          formStatus.textContent = msg;
-          formStatus.classList.add('status-error');
+          let message = 'Submission failed. Please try again.';
+          if (data && data.error) message = data.error;
+          formStatus.textContent = message;
+          formStatus.style.color = '#b00020';
           submitBtn.disabled = false;
           submitBtn.textContent = 'Submit Application';
         }
       } catch (err) {
-        formStatus.textContent = 'Network error. Check your connection and try again.';
-        formStatus.classList.add('status-error');
+        formStatus.textContent = 'Network error. Check connection and try again.';
+        formStatus.style.color = '#b00020';
         submitBtn.disabled = false;
         submitBtn.textContent = 'Submit Application';
       }
     });
   </script>
-
 </body>
 </html>
