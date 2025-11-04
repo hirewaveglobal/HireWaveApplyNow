@@ -1,1 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HireWave — Applicants (Apply Now)</title>
+  <meta name="description" content="Apply to remote roles at HireWave — Virtual Assistant, Graphic Artist, Social Media Manager and more." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green-main:#1e994f;
+      --green-dark:#166c38;
+      --bg:#f9f9f9;
+      --card:#ffffff;
+      --text:#222;
+      --shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+    header{background:linear-gradient(135deg,var(--green-main),var(--green-dark));color:#fff;text-align:center;padding:3rem 1rem 2rem;box-shadow:var(--shadow)}
+    header img{max-width:110px;margin-bottom:.5rem;display:block;margin-left:auto;margin-right:auto}
+    header h1{font-family:'Playfair Display',serif;font-size:2.1rem;margin:.2rem 0}
+    header p{opacity:.95;letter-spacing:.5px;margin:0}
+    main{max-width:1100px;margin:auto;padding:1rem}
+    .hero{margin:-2rem auto 1rem;padding:2.2rem;background:var(--card);border-radius:14px;box-shadow:var(--shadow);text-align:center}
+    .hero h2{color:var(--green-main);margin:0 0 .5rem;font-size:1.8rem}
+    .hero p{margin:0 0 .8rem}
+    .hero img{width:100%;max-width:760px;border-radius:12px;margin-top:1rem;box-shadow:var(--shadow)}
+    .container{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:1.6rem;padding:0 1rem}
+    @media(max-width:980px){.container{grid-template-columns:1fr}}
+    .section-card{background:var(--card);padding:1.4rem;border-radius:12px;box-shadow:var(--shadow)}
+    h3{margin:0 0 .6rem;color:var(--green-dark);font-family:'Playfair Display',serif}
+    .benefits{display:flex;gap:12px;margin-top:10px}
+    .benefit{flex:1;background:#fff;padding:12px;border-radius:10px;box-shadow:var(--shadow);text-align:center}
+    .jobs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    @media(max-width:700px){.jobs-grid{grid-template-columns:1fr}}
+    .job{background:linear-gradient(180deg,#fff,#fbfffb);padding:12px;border-radius:10px;box-shadow:var(--shadow)}
+    .muted{color:#666;font-size:.95rem}
+    footer{background:var(--green-dark);color:#fff;text-align:center;padding:1rem;margin-top:20px;}
 
+    /* Floating Apply Now button */
+    .floating-btn{
+      position:fixed;right:18px;bottom:18px;background:linear-gradient(135deg,var(--green-main),var(--green-dark));
+      color:#fff;border:0;border-radius:50px;padding:12px 16px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,0.16);z-index:1400
+    }
+    .floating-btn:active{transform:translateY(1px)}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:2000}
+    .modal.open{display:flex}
+    .modal-card{width:100%;max-width:760px;background:var(--card);border-radius:14px;padding:18px;box-shadow:var(--shadow);max-height:92vh;overflow:auto;position:relative}
+    .close{position:absolute;right:14px;top:10px;font-size:22px;color:#666;border:none;background:none;cursor:pointer}
+    form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:680px){form .row{grid-template-columns:1fr}}
+    label{display:block;font-weight:600;margin-top:10px}
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea, input[type="url"], input[type="file"]{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #d6d6d6;font-size:1rem;margin-top:6px;background:#fff
+    }
+    textarea{min-height:100px;resize:vertical}
+    .file-meta{font-size:.95rem;color:#444;margin-top:6px}
+    .btn-submit{margin-top:12px;background:linear-gradient(135deg,var(--green-main),var(--green-dark));color:#fff;padding:12px;border-radius:10px;border:0;font-weight:800;cursor:pointer;width:100%}
+    .note{font-size:.92rem;color:#666;margin-top:8px}
+    .thanks{padding:18px;text-align:center}
+    .status-error{color:#b00020}
+
+    /* small helpers */
+    .muted-small{font-size:.9rem;color:#666}
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://i.imgur.com/o7HSFFr.png" alt="HireWave logo">
+    <h1>HireWave — Applicants</h1>
+    <p>Join the Wave of Global Opportunities</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Work remotely with international clients</h2>
+      <p>Grow your skills, earn competitive pay, and build a long-term career working remotely with HireWave.</p>
+      <img src="https://i.imgur.com/XmYQFh9.png" alt="remote work">
+    </section>
+
+    <div class="container">
+      <!-- left column: main content -->
+      <div>
+        <section class="section-card">
+          <h3>Why Work With HireWave</h3>
+          <div class="benefits" role="list">
+            <div class="benefit" role="listitem"><strong>Competitive Pay</strong><div class="muted-small">Reliable monthly payments and clear packages.</div></div>
+            <div class="benefit" role="listitem"><strong>Work-from-home</strong><div class="muted-small">Flexible schedules, remote setup support.</div></div>
+            <div class="benefit" role="listitem"><strong>Global Clients</strong><div class="muted-small">International exposure and growth opportunities.</div></div>
+          </div>
+        </section>
+
+        <section class="section-card" style="margin-top:16px">
+          <h3>Open Positions</h3>
+          <div class="jobs-grid" aria-live="polite">
+            <article class="job"><strong>Virtual Assistant</strong><div class="muted">Admin, calendar, email management, client comms.</div></article>
+            <article class="job"><strong>Social Media Manager</strong><div class="muted">Content planning, community management, insights.</div></article>
+            <article class="job"><strong>Graphic Artist</strong><div class="muted">Social assets, simple branding, marketing designs.</div></article>
+            <article class="job"><strong>Customer Support</strong><div class="muted">Tickets, chat support, high CSAT focus.</div></article>
+            <article class="job"><strong>Bookkeeper / Jr Accountant</strong><div class="muted">Daily bookkeeping, invoicing, reconciliation.</div></article>
+            <article class="job"><strong>Content Writer</strong><div class="muted">Blog posts, product copy, content drafts.</div></article>
+          </div>
+        </section>
+
+        <section class="section-card" style="margin-top:16px">
+          <h3>How the Application Works</h3>
+          <ol>
+            <li>Click the <strong>Apply Now</strong> button (bottom-right).</li>
+            <li>Fill the short form and attach a resume (optional).</li>
+            <li>We screen and match your profile to open roles. If matched, we invite you for an interview.</li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- right column: small summary + CTA (optional) -->
+      <aside>
+        <div class="section-card">
+          <h3>Ready to apply?</h3>
+          <p class="muted">Click the blue <strong>Apply Now</strong> button anytime. The form works on phone & desktop.</p>
+          <p style="margin-top:14px"><button class="floating-btn" id="openApplyInline" aria-controls="applyModal">Apply Now</button></p>
+          <p class="note">Tip: Attach a resume file or paste a Drive/Dropbox link in the form.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div style="max-width:1100px;margin:auto;padding:8px 1rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>&copy; 2025 HireWave Global</div>
+        <div class="muted">Empowering People. Building Borderless Teams.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Apply Now Button (always visible) -->
+  <button class="floating-btn" id="openApply">Apply Now</button>
+
+  <!-- Modal: Applicant Form -->
+  <div id="applyModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+    <div class="modal-card" role="document">
+      <button class="close" id="closeApply" aria-label="Close">&times;</button>
+      <h2 id="applyTitle">Applicant Form — Join HireWave</h2>
+
+      <!-- FORM: posts to your Formspree endpoint via AJAX -->
+      <form id="appForm" action="https://formspree.io/f/xqagvjjw" method="POST" enctype="multipart/form-data" novalidate>
+        <div class="row">
+          <div>
+            <label for="name">Full Name *</label>
+            <input id="name" name="name" type="text" required placeholder="Juan Dela Cruz">
+          </div>
+          <div>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="phone">Phone *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+63 9XX XXX XXXX">
+          </div>
+          <div>
+            <label for="position">Desired Position *</label>
+            <select id="position" name="position" required>
+              <option value="">Select a position...</option>
+              <option>Virtual Assistant</option>
+              <option>Social Media Manager</option>
+              <option>Graphic Artist</option>
+              <option>Customer Support Representative</option>
+              <option>Bookkeeper / Jr Accountant</option>
+              <option>Content Writer</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="experience">Years of Experience</label>
+        <select id="experience" name="experience">
+          <option value="">Select...</option>
+          <option>Less than 1 year</option>
+          <option>1 - 2 years</option>
+          <option>3 - 5 years</option>
+          <option>6+ years</option>
+        </select>
+
+        <label for="resume">Resume (file) — optional</label>
+        <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx,.txt">
+        <div id="fileName" class="file-meta"></div>
+
+        <label for="resume_link">Resume link (Drive/Dropbox) — optional</label>
+        <input id="resume_link" name="resume_link" type="url" placeholder="https://drive.google.com/your-resume-link">
+
+        <label for="about">Tell us about yourself</label>
+        <textarea id="about" name="about" placeholder="Briefly describe strengths, availability, and equipment/setup..."></textarea>
+
+        <div id="formStatus" class="muted-small" style="margin-top:10px"></div>
+
+        <button class="btn-submit" id="submitBtn" type="submit">Submit Application</button>
+      </form>
+
+      <!-- Thank you / Confirmation UI (hidden until submit success) -->
+      <div id="thankYou" class="thanks" style="display:none">
+        <h3>Thanks — application received!</h3>
+        <p>We've got your application. We'll review it and contact you if there's a match.</p>
+        <p class="muted-small">If you'd like to apply for another role, reopen the form or email us at <strong>info@hirewaveglobal.com</strong>.</p>
+        <p style="margin-top:10px"><button id="closeThanks" class="btn-submit" style="width:auto;padding:10px 16px">Close</button></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const openApply = document.getElementById('openApply');
+    const openApplyInline = document.getElementById('openApplyInline');
+    const applyModal = document.getElementById('applyModal');
+    const closeApply = document.getElementById('closeApply');
+    const appForm = document.getElementById('appForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+    const resumeInput = document.getElementById('resume');
+    const fileName = document.getElementById('fileName');
+    const thankYou = document.getElementById('thankYou');
+    const closeThanks = document.getElementById('closeThanks');
+
+    // Open modal
+    function showModal(){
+      applyModal.classList.add('open');
+      applyModal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+      // ensure form shown and reset states
+      appForm.style.display = '';
+      thankYou.style.display = 'none';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application';
+      formStatus.textContent = '';
+      setTimeout(()=>document.getElementById('name').focus(),100);
+    }
+    function hideModal(){
+      applyModal.classList.remove('open');
+      applyModal.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+
+    openApply.addEventListener('click', (e)=>{ e.preventDefault(); showModal(); });
+    openApplyInline.addEventListener('click', (e)=>{ e.preventDefault(); showModal(); });
+
+    closeApply.addEventListener('click', hideModal);
+    closeThanks.addEventListener('click', hideModal);
+
+    // close when clicking outside modal card
+    applyModal.addEventListener('click', (e) => { if (e.target === applyModal) hideModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideModal(); });
+
+    // show resume filename
+    resumeInput.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if(f){
+        fileName.textContent = 'Selected file: ' + f.name;
+      } else {
+        fileName.textContent = '';
+      }
+    });
+
+    // AJAX submit to Formspree endpoint
+    appForm.addEventListener('submit', async function(evt){
+      evt.preventDefault();
+      formStatus.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      // Build FormData
+      const fd = new FormData(appForm);
+
+      // Note: Some Formspree plans limit file uploads. If file upload fails, user can paste a link instead.
+      try {
+        const resp = await fetch(appForm.action, {
+          method: 'POST',
+          body: fd,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (resp.ok) {
+          // success
+          appForm.style.display = 'none';
+          thankYou.style.display = '';
+          // optionally auto-close after 4s
+          setTimeout(()=>{ hideModal(); }, 4000);
+        } else {
+          const data = await resp.json().catch(()=>null);
+          let msg = 'Submission failed. Please try again.';
+          if (data && data.error) msg = data.error;
+          formStatus.textContent = msg;
+          formStatus.classList.add('status-error');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Application';
+        }
+      } catch (err) {
+        formStatus.textContent = 'Network error. Check your connection and try again.';
+        formStatus.classList.add('status-error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application';
+      }
+    });
+  </script>
+
+</body>
+</html>
